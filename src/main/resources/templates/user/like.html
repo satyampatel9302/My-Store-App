@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title>Wishlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        /* Navbar */
+        nav {
+            background: #333;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ff9800 !important;
+        }
+
+        /* Page Title */
+        h1 {
+            text-align: center;
+            margin: 30px 0;
+            font-size: 36px;
+            color: #ff4e50;
+        }
+
+        /* Empty Wishlist */
+        .empty-cart {
+            text-align: center;
+            font-size: 20px;
+            color: #555;
+            margin-top: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* Wishlist Items */
+        .like-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 0 auto;
+            max-width: 900px;
+            padding: 20px;
+        }
+
+        .like-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .like-item:hover {
+            transform: scale(1.02);
+        }
+
+        .like-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .like-details {
+            flex: 1;
+            margin-left: 20px;
+        }
+
+        .like-details h3 {
+            margin: 0;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .like-details p {
+            margin: 5px 0;
+            color: #ff4e50;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Buttons */
+        .like-actions form {
+            display: inline;
+        }
+
+        .like-actions button {
+            margin: 15px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .like-actions button:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-cart {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-remove {
+            background: #f44336;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #343a40;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        footer a {
+            color: #ffc107;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 12px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ✅ Navbar (Bootstrap style from cart) -->
+<nav>
+    <div class="d-flex justify-content-between align-items-center">
+        <div class="logo text-white fw-bold fs-4">
+         <i class="bi bi-phone"></i> MobailMart
+        </div>
+        <ul class="list-unstyled d-flex m-0 gap-4 align-items-center">
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/home}"><i class="bi bi-house"></i> Home</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/shop}"><i class="bi bi-bag"></i> Shop</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/login}"><i class="bi bi-box-arrow-in-right"></i> Login</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/register}"><i class="bi bi-person-plus"></i> Register</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/cart}"><i class="bi bi-cart"></i> Cart</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/like}"><i class="bi bi-heart"></i> Like</a></li>
+            <li><a class="text-white text-decoration-none fw-medium" th:href="@{/user/profile}"><i class="bi bi-person-circle"></i> Profile</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ✅ Title -->
+<h1>Your Wishlist ❤️</h1>
+
+<!-- ✅ Empty Wishlist -->
+<div th:if="${#lists.isEmpty(wishlist)}" class="empty-cart">
+    <p>No liked products yet!</p>
+</div>
+
+<!-- ✅ Wishlist Items -->
+<div class="like-container" th:each="item : ${wishlist}">
+    <div class="like-item">
+        <img th:src="@{${item.product.product_primaryImg}}" alt="Product">
+
+        <div class="like-details">
+            <h3 th:text="${item.product.productName}"></h3>
+            <p>₹ <span th:text="${item.product.product_price}"></span></p>
+        </div>
+
+        <div class="like-actions">
+            <!-- Add to Cart -->
+            <form th:action="@{/user/cart/add/{id}(id=${item.product.id})}" method="post">
+                <button type="submit" class="btn-cart">Add to Cart</button>
+            </form>
+
+            <!-- Remove from Wishlist -->
+            <form th:action="@{/user/like/remove/{id}(id=${item.id})}" method="post">
+                <button type="submit" class="btn-remove">Remove</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ✅ Sticky Footer -->
+<footer>
+    <p class="mb-1">© 2025 MyStore. All rights reserved.</p>
+    <p>
+        <a href="#">Privacy</a> |
+        <a href="#">Terms</a> |
+        <a href="#">Contact Us</a>
+    </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

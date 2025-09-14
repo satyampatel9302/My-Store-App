@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${product.productName}">Product Details</title>
+    <style>
+        /* Reset & Base */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Navbar */
+        nav {
+            background: #333;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+        }
+        nav ul li {
+            display: inline;
+        }
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #ff9800;
+        }
+
+        /* Product Detail */
+        .product-detail {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 2rem;
+            animation: fadeIn 1s ease-in-out;
+        }
+        .images {
+            text-align: center;
+        }
+        .images img {
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .images img:hover {
+            transform: scale(1.05);
+        }
+        .main-image {
+            width: 300px;
+            height: auto;
+            margin-bottom: 1rem;
+            border: 2px solid #eee;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .other-images img {
+            width: 80px;
+            margin: 5px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+        }
+        .other-images img:hover {
+            border: 2px solid #007bff;
+        }
+        .info {
+            flex-grow: 1;
+        }
+        .info p {
+            margin: 0.7rem 0;
+            font-size: 1.05rem;
+            color: #333;
+        }
+        .info p strong {
+            display: inline-block;
+            min-width: 120px;
+            color: #444;
+        }
+
+        /* Buttons */
+        .buttons form {
+            display: inline-block;
+            margin: 1rem 0.5rem 0 0;
+        }
+        .buttons button {
+            padding: 0.8rem 1.5rem;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+        .buttons button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+<!-- ✅ Navbar -->
+<nav>
+    <div class="logo"><i class="bi bi-phone"></i> MobailMart</div>
+    <ul>
+        <li><a th:href="@{/user/home}"><i class="bi bi-house"></i>🏠Home</a></li>
+        <li><a th:href="@{/user/shop}">🛍 Shop</a></li>
+        <li><a th:href="@{/user/login}">🔑 Login</a></li>
+        <li><a th:href="@{/user/register}">📝 Register</a></li>
+        <li><a th:href="@{/user/cart}">🛒 Cart</a></li>
+        <li><a th:href="@{/user/like}">❤️ Like</a></li>
+        <li><a th:href="@{/user/profile}">👤 Profile</a></li>
+    </ul>
+</nav>
+
+<!-- ✅ Product Details -->
+<main>
+    <div class="product-detail">
+        <!-- Image Section -->
+        <div class="images">
+            <img class="main-image" id="mainImage" th:src="${product.product_primaryImg}" alt="Primary Image">
+            <div class="other-images">
+                <img th:each="img : ${product.productImages}" th:src="${img}" alt="Other Image" onclick="changeImage(this)">
+            </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="info">
+            <p><strong>Price:</strong> ₹<span th:text="${product.product_price}"></span></p>
+            <p><strong>Colour:</strong> <span th:text="${product.productColour}"></span></p>
+            <p><strong>RAM:</strong> <span th:text="${product.productRam}"></span></p>
+            <p><strong>ROM:</strong> <span th:text="${product.productRom}"></span></p>
+            <p><strong>Camera:</strong> <span th:text="${product.productCamera}"></span></p>
+            <p><strong>Processor:</strong> <span th:text="${product.productProcessor}"></span></p>
+            <p><strong>Battery:</strong> <span th:text="${product.productBattery}"></span></p>
+            <p><strong>Other Details:</strong> <span th:text="${product.product_otherDetails}"></span></p>
+
+            <!-- ✅ Action Buttons (POST forms) -->
+            <div class="buttons">
+                <form th:action="@{'/user/like/add/' + ${product.id}}" method="post">
+                    <button type="submit">❤️ Like</button>
+                </form>
+
+                <form th:action="@{'/user/cart/add/' + ${product.id}}" method="post">
+                    <button type="submit">🛒 Add to Cart</button>
+                </form>
+
+                <form th:action="@{'/user/cart/purchase/' + ${product.id}}" method="post">
+                    <button type="submit">💳 Purchase</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    // ✅ Switch main image when clicking thumbnail
+    function changeImage(smallImg) {
+        let mainImage = document.getElementById("mainImage");
+        mainImage.src = smallImg.src;
+    }
+</script>
+</body>
+</html>

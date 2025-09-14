@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Product</title>
+    <style>
+        /* General body styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Card container for the form */
+        .form-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Form styling */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        select,
+        textarea {
+            padding: 10px 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0,123,255,0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 550px) {
+            .form-container {
+                width: 90%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Add Product</h2>
+    <form th:action="@{/admin/products/add}" th:object="${productDto}" method="post" enctype="multipart/form-data">
+        
+        <label>Name:</label>
+        <input type="text" th:field="*{productName}" />
+
+        <label>Price:</label>
+        <input type="number" th:field="*{product_price}" />
+
+        <label>Category:</label>
+        <select th:field="*{categoryId}">
+            <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.categoryName}"></option>
+        </select>
+
+        <label>Colour:</label>
+        <input type="text" th:field="*{productColour}" />
+
+        <label>RAM:</label>
+        <input type="text" th:field="*{productRam}" />
+
+        <label>ROM:</label>
+        <input type="text" th:field="*{productRom}" />
+
+        <label>Camera:</label>
+        <input type="text" th:field="*{productCamera}" />
+
+        <label>Processor:</label>
+        <input type="text" th:field="*{productProcessor}" />
+
+        <label>Battery:</label>
+        <input type="text" th:field="*{productBattery}" />
+
+        <label>Other Details:</label>
+        <textarea th:field="*{product_otherDetails}"></textarea>
+
+        <label>Primary Image:</label>
+        <input type="file" th:field="*{primaryImage}" />
+
+        <label>Other Images:</label>
+        <input type="file" th:field="*{productImages}" multiple />
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>
+

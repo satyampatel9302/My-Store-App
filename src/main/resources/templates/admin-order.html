@@ -1,0 +1,152 @@
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Your Orders</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #eef2f7;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2c3e50;
+            padding: 12px 20px;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar .logo {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .navbar ul li {
+            display: inline;
+        }
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s, color 0.3s;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        .navbar ul li a:hover {
+            background: #34495e;
+        }
+        .navbar ul li a.active {
+            background: #f39c12;
+            color: black;
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+            margin: 25px 0 10px;
+            color: #2c3e50;
+        }
+
+        .username-info {
+            text-align: center;
+            font-size: 16px;
+            color: #555;
+        }
+
+        /* Table */
+        table {
+            width: 95%;
+            margin: 25px auto;
+            border-collapse: collapse;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .total-count {
+            text-align: right;
+            margin: 0 40px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ✅ Navbar -->
+<div class="navbar">
+    <div class="logo">
+        Admin Panel
+    </div>
+    <ul>
+        <li><a th:href="@{/admin/home}"><i class="fa fa-home"></i> Home</a></li>
+        <li><a th:href="@{/admin/category/all}"><i class="fa fa-list"></i> Category</a></li>
+        <li><a th:href="@{/admin/products/all}"><i class="fa fa-box"></i> Product</a></li>
+        <li><a th:href="@{/admin/master/manage}" sec:authorize="hasRole('MASTER')"><i class="fa fa-user-shield"></i> Admin</a></li>
+        <li><a th:href="@{/admin/orders}" class="active"><i class="fa fa-shopping-cart"></i> Order</a></li>
+        <li><a th:href="@{/admin/logout}"><i class="fa fa-sign-out-alt"></i> Logout</a></li>
+    </ul>
+</div>
+
+<!-- ✅ Username -->
+<h2>Order History</h2>
+<div class="username-info">
+    Welcome, <span th:text="${username}">user@example.com</span>
+</div>
+
+<!-- ✅ Table -->
+<div class="total-count">
+    Total Orders: <span th:text="${#lists.size(orders)}">0</span>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price (₹)</th>
+            <th>Status</th>
+            <th>Order Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}">1</td>
+            <td th:text="${order.product != null ? order.product.productName : 'N/A'}">Product Name</td>
+            <td th:text="${order.quantity}">1</td>
+            <td th:text="${order.totalPrice}">100</td>
+            <td th:text="${order.status}">PLACED</td>
+            <td th:text="${#temporals.format(order.orderDate, 'dd MMM yyyy')}">10 Sep 2025</td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
