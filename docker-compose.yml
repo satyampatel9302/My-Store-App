@@ -1,0 +1,43 @@
+version: "3.8"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: my-store-app_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: my-store
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - my-store-app_db_net
+
+  my-store-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my-store-app
+    ports:
+      - "9095:9095"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - hide.env
+    networks:
+      - my-network
+
+volumes:
+  mysql_data:
+
+networks:
+  my-store-app_db_net:
+    driver: bridge

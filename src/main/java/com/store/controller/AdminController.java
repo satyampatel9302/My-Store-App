@@ -8,9 +8,12 @@ import com.store.service.EmailService;
 import com.store.service.OrderService;
 import com.store.service.UserAppService;
 
+import jakarta.annotation.PostConstruct;
+
 import java.security.Principal;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -106,4 +109,13 @@ public class AdminController {
     	
     	return "admin-order";
     }
+    
+ /*   @Value("${DB_URL}")
+    private String dbUrl;
+
+    @PostConstruct
+    public void printEnv() {
+        System.out.println("DB URL: " + dbUrl);
+    }
+*/
 }

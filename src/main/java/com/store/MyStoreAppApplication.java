@@ -15,8 +15,8 @@ public class MyStoreAppApplication {
 		SpringApplication.run(MyStoreAppApplication.class, args);
 	}
 	
-	/*
-	 @Bean
+
+	/* @Bean
 	    CommandLineRunner init(AdminService adminService) {
 	        return args -> {
 	            if (adminService.findByUsername("masterc") == null) {
@@ -27,7 +27,7 @@ public class MyStoreAppApplication {
 	                adminService.registerAdmin(master, true); // true → MASTER role
 	                System.out.println("✅ Master Admin created with username=master and password=master123");
 	            }
-	        };
-	    }*/
+	        };*/
+	    }
 
-}
+
