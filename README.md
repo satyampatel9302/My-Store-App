@@ -235,10 +235,6 @@ Set these in your environment or application.properties:
 5. **Monitoring**: Set up application monitoring
 
 
-## 📝 License
-
-This project is licensed under the MIT License—see the [satyampatel9302] file for details.
-
 ## 👨‍💻 Author
 
 **Your Name**
